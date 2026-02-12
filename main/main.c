@@ -46,7 +46,7 @@ void app_main (void)
     ESP_LOGI (TAG, "Node MAC: %02x%02x%02x%02x%02x%02x\n", mac_address[0], mac_address[1], mac_address[2],
               mac_address[3], mac_address[4], mac_address[5]);
 
-    sleep_init(SLEEP_PERIOD);
+    //sleep_init(SLEEP_PERIOD);
     switches_init();
     lora_init (1);
     pms5003_init (1);
@@ -82,7 +82,7 @@ void app_main (void)
             vTaskDelay(1000/portTICK_PERIOD_MS);
 
             //RE-INITIALIZE PERIPHERALS
-            lora_init(0);
+            //lora_init(0);
             bme680_init(0);
             pms5003_init(0);
             
@@ -96,7 +96,8 @@ void app_main (void)
             pms5003_send_command (0xE4, 0x00, 0x01);
         }
 
-        
+        printf("waiting for lora...\n");
+
         lora_receive ();
         // Hunt for a packet
         while (!lora_received ())
@@ -169,11 +170,11 @@ static bool validate_mac (uint8_t* packet, uint32_t packet_length)
     return is_valid_mac;
 }
 
-void sleep_init(uint64_t period_in_ms)
-{
-    esp_err_t rslt = esp_sleep_enable_timer_wakeup(period_in_ms * 1000);
-    if(rslt != ESP_OK)
-    {
-        ESP_LOGI("SLEEP INIT", "FAILED TO ENABLE AND SET TIMER PERIOD");
-    }
-}
+// void sleep_init(uint64_t period_in_ms)
+// {
+//     esp_err_t rslt = esp_sleep_enable_timer_wakeup(period_in_ms * 1000);
+//     if(rslt != ESP_OK)
+//     {
+//         ESP_LOGI("SLEEP INIT", "FAILED TO ENABLE AND SET TIMER PERIOD");
+//     }
+// }
